@@ -586,7 +586,7 @@ async function init() {
   buildControls();
   bind();
   try {
-    const response = await fetch(new URL("./data/models.json", document.baseURI));
+    const response = await fetch(new URL("./data/directory.json", document.baseURI));
     if (!response.ok) throw new Error(`catalog ${response.status}`);
     const catalog = await response.json();
     models = catalog.models || [];

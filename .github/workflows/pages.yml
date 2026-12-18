@@ -30,7 +30,9 @@ jobs:
           cp index.html favicon.svg _site/
           cp assets/css/styles.css _site/assets/css/styles.css
           cp assets/js/app.js _site/assets/js/app.js
-          cp data/models.json _site/data/models.json
+          cp data/directory.json _site/data/directory.json
+          # CLI catalog. `uai update` falls back to /models.json on this site.
+          cp data/models.json _site/models.json
           cp .nojekyll _site/.nojekyll
 
       - name: setup pages
