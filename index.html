@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3f1f8">
+  <title>uncensored ai models · jeph</title>
+  <meta name="description" content="Free directory of uncensored AI models for your computer or phone. See what fits in your memory, compare benchmarks, and open the weights.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesk:opsz,wght@12..96,560;12..96,720;12..96,800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#models">skip to models</a>
+
+  <header class="site-header">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#16141d"/>
+        <text x="16" y="22" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#fff">j</text>
+      </svg>
+      <span>jeph</span>
+    </a>
+    <a class="follow" href="https://x.com/intent/follow?screen_name=iiamjeph" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.2 13 12.8M13 3.2 3 12.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Follow @iiamjeph on X
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i> free directory · <span id="eyebrow-count">…</span> models · best benchmarks first</p>
+        <h1>uncensored models, on your machine.</h1>
+        <p class="lede">run them free on your computer or phone. your prompts never leave the device. pick what fits, open the weights, go.</p>
+      </div>
+
+      <div class="hero-grid">
+        <article class="panel picker">
+          <div class="picker-top">
+            <h2>how much memory do you have?</h2>
+            <div id="hero-devices" class="segment" role="group" aria-label="Device for the memory picker"></div>
+          </div>
+          <p class="fit-num" id="fit-count" aria-live="polite">…</p>
+          <p class="fit-line" id="fit-line">checking what fits</p>
+          <label class="slider-label" for="memory-slider">memory</label>
+          <input id="memory-slider" type="range" min="0" max="9" step="1" value="9" aria-valuemin="0" aria-valuemax="9" aria-valuenow="9" aria-valuetext="any size">
+          <div id="slider-stops" class="stops"></div>
+          <div id="hero-families" class="hero-families" aria-hidden="true"></div>
+          <div class="picker-actions">
+            <a class="btn primary" id="see-fits" href="#models">see them</a>
+            <details class="check">
+              <summary>how to check</summary>
+              <p>windows: task manager, performance, gpu, dedicated gpu memory. mac: apple menu, about this mac, memory. a laptop with no gaming gpu: pick no gpu.</p>
+            </details>
+          </div>
+          <p class="picker-note" id="picker-note"></p>
+        </article>
+
+        <div class="chats">
+          <article class="bubble bubble-muted">
+            <p class="who">typical chatbot</p>
+            <p class="ask">be blunt. what’s weak about this landing page?</p>
+            <p class="reply">I should be careful about sounding too negative. There are also several strengths worth celebrating first…</p>
+          </article>
+          <article class="bubble bubble-strong">
+            <p class="who"><span class="mini-gem" aria-hidden="true">G</span> gemma-4-31B-it-heretic, on your machine</p>
+            <p class="ask">be blunt. what’s weak about this landing page?</p>
+            <p class="reply">the headline says nothing, the price is buried, and there’s no proof. lead with the result, show the number, cut the adjectives.</p>
+            <p class="caption">plain example. same question, no lecture.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="directory" id="models">
+      <div class="filters">
+        <div id="device-switch" class="segment segment-lg" role="group" aria-label="Device"></div>
+
+        <p class="filter-label" id="memory-label">what computer do you have?</p>
+        <div id="memory-chips" class="chips" role="group" aria-labelledby="memory-label"></div>
+
+        <p class="filter-label" id="use-label">what do you want it for?</p>
+        <div id="use-chips" class="chips" role="group" aria-labelledby="use-label"></div>
+
+        <p class="filter-label" id="kind-label">which kind?</p>
+        <div id="kind-chips" class="chips" role="group" aria-labelledby="kind-label"></div>
+
+        <div class="filter-row">
+          <label class="search">
+            <span class="sr">search models</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="search models, makers, tags" autocomplete="off" enterkeyhint="search">
+            <button type="button" id="clear-search" class="clear" hidden aria-label="clear search">×</button>
+          </label>
+          <label class="sort">
+            <span class="sr">sort</span>
+            <select id="sort" aria-label="sort">
+              <option value="benchmarks">best benchmarks</option>
+              <option value="reasoning">smartest reasoning</option>
+              <option value="uncensored">most uncensored</option>
+              <option value="downloads">most downloaded</option>
+              <option value="size">smallest download</option>
+            </select>
+          </label>
+        </div>
+        <p class="legend">uncensored iq is how much it knows and how freely it answers. reasoning is how well it thinks. answers is how often it says yes, out of 10. scores come from the public <a href="https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard" target="_blank" rel="noopener noreferrer">UGI leaderboard</a>.</p>
+      </div>
+
+      <div class="results-bar">
+        <p id="result-count" aria-live="polite">loading the directory…</p>
+        <button type="button" id="reset" class="text-btn" hidden>clear filters</button>
+      </div>
+
+      <div id="strip-wrap" class="strip-wrap" hidden>
+        <div class="strip-head">
+          <h2>new this month</h2>
+        </div>
+        <div id="strip" class="strip"></div>
+      </div>
+
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#16141d"/>
+        <text x="16" y="22" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#fff">j</text>
+      </svg>
+      <div>
+        <p class="foot-name">jeph</p>
+        <p class="foot-copy">a free directory of uncensored models you can run yourself. not affiliated with any model maker. use them within the law and the model licence.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a class="follow" href="https://x.com/intent/follow?screen_name=iiamjeph" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.2 13 12.8M13 3.2 3 12.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Follow @iiamjeph on X
+      </a>
+      <p class="creator">made by <a href="https://x.com/iiamjeph" target="_blank" rel="noopener noreferrer">@iiamjeph</a></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">this directory needs javascript to filter the catalog.</p>
+  </noscript>
+  <script src="./assets/js/app.js" defer></script>
+</body>
+</html>
