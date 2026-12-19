@@ -23,23 +23,21 @@ const KINDS = [
 ];
 
 const FAMILIES = {
-  qwen: { label: "Qwen", mark: "Q", color: "#4338ca" },
-  gemma: { label: "Gemma", mark: "G", color: "#0f766e" },
-  llama: { label: "Llama", mark: "L", color: "#1d4ed8" },
-  mistral: { label: "Mistral", mark: "M", color: "#c2410c" },
-  nvidia: { label: "NVIDIA", mark: "N", color: "#3f6212" },
-  microsoft: { label: "Microsoft", mark: "MS", color: "#0369a1" },
-  deepseek: { label: "DeepSeek", mark: "D", color: "#312e81" },
-  glm: { label: "GLM", mark: "Z", color: "#1e3a8a" },
-  openai: { label: "OpenAI", mark: "O", color: "#0f766e" },
-  inkling: { label: "Inkling", mark: "I", color: "#6d28d9" },
-  seed: { label: "Seed", mark: "S", color: "#9a3412" },
-  cohere: { label: "Cohere", mark: "C", color: "#9f1239" },
-  arcee: { label: "Arcee", mark: "A", color: "#0e7490" },
-  other: { label: "Model", mark: "M", color: "#3f3a4a" },
+  qwen: { label: "Qwen", logo: "qwen" },
+  gemma: { label: "Gemma", logo: "gemma" },
+  llama: { label: "Llama", logo: "llama" },
+  mistral: { label: "Mistral", logo: "mistral" },
+  nvidia: { label: "NVIDIA", logo: "nvidia" },
+  microsoft: { label: "Microsoft", logo: "microsoft" },
+  deepseek: { label: "DeepSeek", logo: "deepseek" },
+  glm: { label: "GLM", logo: "glm" },
+  openai: { label: "OpenAI", logo: "openai" },
+  inkling: { label: "Inkling", logo: "inkling" },
+  seed: { label: "Seed", logo: "seed" },
+  cohere: { label: "Cohere", logo: "cohere" },
+  arcee: { label: "Arcee", logo: "other" },
+  other: { label: "Model", logo: "other" },
 };
-
-const OTHER_COLORS = ["#3f3a4a", "#3e4c63", "#3f4a42", "#4c3e49", "#463f32"];
 
 const TAG_LABELS = {
   thinking: "thinks",
@@ -104,18 +102,32 @@ function formatDownloads(value) {
   return String(value);
 }
 
+function resolveFamily(model) {
+  if (model.family && FAMILIES[model.family] && model.family !== "other") return model.family;
+  const hay = [model.name, model.base, model.maker, model.repo, model.family]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  if (hay.includes("deepseek")) return "deepseek";
+  if (/\bphi[- ]?\d/.test(hay) || hay.includes("microsoft")) return "microsoft";
+  if (hay.includes("qwen")) return "qwen";
+  if (hay.includes("gemma")) return "gemma";
+  if (hay.includes("llama") || hay.includes("meta")) return "llama";
+  if (hay.includes("mistral") || hay.includes("mixtral")) return "mistral";
+  if (hay.includes("nvidia") || hay.includes("nemotron")) return "nvidia";
+  if (hay.includes("glm") || hay.includes("zhipu") || hay.includes("chatglm")) return "glm";
+  if (hay.includes("openai") || hay.includes("gpt-oss")) return "openai";
+  if (hay.includes("cohere")) return "cohere";
+  return model.family && FAMILIES[model.family] ? model.family : "other";
+}
+
 function familyMeta(model) {
-  const known = FAMILIES[model.family] || FAMILIES.other;
-  if (model.family !== "other") return known;
-  const letter = (model.name.match(/[A-Za-z]/) || ["M"])[0].toUpperCase();
-  const color = OTHER_COLORS[letter.charCodeAt(0) % OTHER_COLORS.length];
-  return { label: "Model", mark: letter, color };
+  return FAMILIES[resolveFamily(model)] || FAMILIES.other;
 }
 
 function iconSvg(model, className) {
   const meta = familyMeta(model);
-  const size = meta.mark.length > 1 ? 11 : 15;
-  return `<svg class="${className}" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="${meta.color}"></rect><text x="16" y="21.5" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${size}" font-weight="700" fill="#fff">${esc(meta.mark)}</text></svg>`;
+  return `<img class="${className}" src="./assets/logos/${esc(meta.logo)}.svg" alt="" width="38" height="38">`;
 }
 
 function fitsDevice(model, device) {
@@ -582,9 +594,32 @@ function bind() {
   });
 }
 
+function setupFollowPop() {
+  const pop = $("#follow-pop");
+  const close = $("#follow-pop-close");
+  if (!pop || !close) return;
+
+  const hide = () => {
+    pop.classList.remove("is-visible");
+    window.setTimeout(() => {
+      pop.hidden = true;
+    }, 280);
+  };
+
+  close.addEventListener("click", hide);
+
+  window.setTimeout(() => {
+    pop.hidden = false;
+    window.requestAnimationFrame(() => {
+      pop.classList.add("is-visible");
+    });
+  }, 1200);
+}
+
 async function init() {
   buildControls();
   bind();
+  setupFollowPop();
   try {
     const response = await fetch(new URL("./data/directory.json", document.baseURI));
     if (!response.ok) throw new Error(`catalog ${response.status}`);
